@@ -1,0 +1,13 @@
+@use "constants" as *;
+
+// Only positions the popover; the visible surface is ContextList.
+.contextMenu {
+  position: fixed;
+  margin: 0;
+  inset: auto;
+  overflow: visible;
+  padding: 0;
+
+  border: none;
+  background: none;
+}

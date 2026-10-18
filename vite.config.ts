@@ -16,7 +16,7 @@ export default defineConfig({
 	css: {
 		preprocessorOptions: {
 			scss: {
-				loadPaths: [path.join(dirname, 'app')]
+				loadPaths: [path.join(dirname, 'app'), path.join(dirname, 'app/style')]
 			}
 		}
 	},

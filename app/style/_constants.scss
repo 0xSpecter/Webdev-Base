@@ -1,0 +1,33 @@
+@forward "style";
+
+// ╔═══════════════════════════════════════════════════════════════════════════╗
+// ║  LAYOUT                                                                   ║
+// ╚═══════════════════════════════════════════════════════════════════════════╝
+
+// ── Navbar ───────────────────────────────────────────────────────────────────
+
+$navbar-margin: 1rem;
+$navbar-height: 4rem;
+$navbar-reserved-space: $navbar-height + $navbar-margin * 2;
+
+// ── Breakpoints ──────────────────────────────────────────────────────────────
+
+$small-breakpoint: 480px;
+$medium-breakpoint: 768px;
+$large-breakpoint: 1024px;
+$oversized-breakpoint: 1440px;
+
+$phone-breakpoint: $medium-breakpoint;
+$tablet-breakpoint: $large-breakpoint;
+
+@mixin phone {
+  @media (max-width: $phone-breakpoint) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $tablet-breakpoint) {
+    @content;
+  }
+}

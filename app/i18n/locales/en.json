@@ -154,7 +154,8 @@
 		"invalidCredentials": "Wrong email or password.",
 		"emailInUse": "This email is already in use.",
 		"weakPassword": "Choose a stronger password.",
-		"sessionExpired": "Your session has expired. Sign in again."
+		"sessionExpired": "Your session has expired. Sign in again.",
+		"emailNotConfirmed": "Confirm your email before signing in."
 	},
 	"confirm": {
 		"title": "Are you sure?",
@@ -222,6 +223,9 @@
 		"hero": "Hero goes here",
 		"content": "Content here"
 	},
+	"notFound": {
+		"title": "Page not found"
+	},
 	"error": {
 		"oops": "Oops!",
 		"error": "Error",
@@ -238,6 +242,8 @@
 		"tooManyRequests": "Too many attempts. Wait a moment and try again.",
 		"loadFailed": "Could not load the content.",
 		"saveFailed": "Could not save your changes.",
-		"deleteFailed": "Could not delete."
+		"deleteFailed": "Could not delete.",
+		"missing": "This no longer exists.",
+		"exists": "This already exists."
 	}
 }

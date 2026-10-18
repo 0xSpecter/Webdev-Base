@@ -93,13 +93,17 @@ in the keys, else delete `app/domain/firebase`.
 │   │   ├── Fonts.module.scss
 │   │   └── styling.ts              # Shared styling args for stories
 │   │
-│   ├── _constants.scss             # Sass variables
+│   ├── style/                      # Styling system, imported as ~/style
+│   │   ├── index.ts                # Option lists, types, class helpers
+│   │   ├── _constants.scss         # Layout values; forwards _style.scss
+│   │   ├── _style.scss             # Styling keys, maps and mixins
+│   │   └── _theme.scss             # Colors and fonts as CSS variables
+│   │
 │   ├── app.scss                    # Global styles
 │   ├── fonts.ts                    # Font URL shared by root.tsx and Storybook
 │   ├── root.tsx                    # HTML shell, fonts, error boundary
 │   ├── root.module.scss
 │   ├── routes.ts                   # Route config
-│   ├── theme.scss                  # Colors and fonts as CSS variables
 │   └── utils.ts                    # Styling props: variants, colors, sizes, fonts
 │
 ├── public/

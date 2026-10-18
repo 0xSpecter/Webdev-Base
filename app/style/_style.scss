@@ -1,0 +1,317 @@
+@use "sass:map";
+
+// ╔═══════════════════════════════════════════════════════════════════════════╗
+// ║  KEYS                                                                     ║
+// ║  Every value of every option. Must match the arrays in index.ts.          ║
+// ╚═══════════════════════════════════════════════════════════════════════════╝
+
+$variant_keys: 'filled', 'border', 'outline', 'ghost';
+$rounded_keys: 'rounded', 'sharp', 'pill';
+$color_keys: 'default', 'primary', 'secondary', 'tertiary', 'accent', 'error';
+$font_keys: 'mono', 'paragraph', 'header', 'code', 'data', 'comic', 'pixel', 'kode', 'byte';
+$weight_keys: 'light', 'normal', 'medium', 'semibold', 'bold', 'verybold';
+$slant_keys: 'upright', 'italic';
+$size_keys: "xs", "sm", "md", "lg", "xl", "xxl", "xxxl";
+$shadow_keys: 'flat', 'soft', 'raised', 'floating', 'sunken';
+$border_keys: 'hairline', 'thin', 'thick', 'heavy', 'super';
+
+// ╔═══════════════════════════════════════════════════════════════════════════╗
+// ║  MAPS                                                                     ║
+// ║  Key → CSS value, looked up by the mixins with map.get.                   ║
+// ╚═══════════════════════════════════════════════════════════════════════════╝
+
+// ── Color ────────────────────────────────────────────────────────────────────
+
+$color-map: (
+  default: var(--surface-alt),
+  primary: var(--primary),
+  secondary: var(--secondary),
+  tertiary: var(--tertiary),
+  accent: var(--accent),
+  error: var(--error),
+);
+
+$on-color-map: (
+  default: var(--text),
+  primary: var(--on-primary),
+  secondary: var(--on-secondary),
+  tertiary: var(--on-tertiary),
+  accent: var(--on-accent),
+  error: var(--on-error),
+);
+
+// ── Typography ───────────────────────────────────────────────────────────────
+
+$size-map: (
+  xs: 0.75rem,
+  sm: 0.875rem,
+  md: 1rem,
+  lg: 1.125rem,
+  xl: 1.25rem,
+  xxl: 1.8rem,
+  xxxl: 2.5rem,
+);
+
+$font-map: (
+  mono: var(--font),
+  paragraph: var(--font-paragraph),
+  header: var(--font-header),
+  code: var(--font-code),
+  data: var(--font-data),
+  comic: var(--font-comic),
+  pixel: var(--font-pixel),
+  kode: var(--font-kode),
+  byte: var(--font-byte),
+);
+
+$weight-map: (
+  light: 300,
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  verybold: 800,
+);
+
+$slant-map: (
+  upright: normal,
+  italic: italic,
+);
+
+// ── Shape ────────────────────────────────────────────────────────────────────
+
+$rounded-map: (
+  rounded: 0.75rem,
+  sharp: 0px,
+  pill: 100px,
+);
+
+$border-map: (
+  hairline: 1px,
+  thin: 2px,
+  thick: 4px,
+  heavy: 8px,
+  super: 16px,
+);
+
+// ── Elevation ────────────────────────────────────────────────────────────────
+
+// Alpha is scaled by --shadow-strength so shadows stay visible on the dark theme.
+$shadow-map: (
+  flat: none,
+  soft: 0 1px 3px rgb(0 0 0 / calc(12% * var(--shadow-strength))),
+  raised: 0 4px 8px rgb(0 0 0 / calc(15% * var(--shadow-strength))),
+  floating: 0 12px 24px rgb(0 0 0 / calc(20% * var(--shadow-strength))),
+  sunken: inset 0 2px 4px rgb(0 0 0 / calc(15% * var(--shadow-strength))),
+);
+
+// ── Variants ─────────────────────────────────────────────────────────────────
+
+// What each variant does with the --color / --on-color set by basic-colors.
+$variants-background-map: (
+  filled: var(--color),
+  border: var(--surface),
+  outline: transparent,
+  ghost: transparent,
+);
+
+$variants-border-map: (
+  filled: transparent,
+  border: var(--color),
+  outline: var(--color),
+  ghost: transparent,
+);
+
+$variants-text-map: (
+  filled: var(--on-color),
+  border: var(--text),
+  outline: var(--text),
+  ghost: var(--text),
+);
+
+// ╔═══════════════════════════════════════════════════════════════════════════╗
+// ║  CLASSES                                                                  ║
+// ║  Generate one &.styling-<key> rule per key.                               ║
+// ╚═══════════════════════════════════════════════════════════════════════════╝
+
+// ── Prefix ───────────────────────────────────────────────────────────────────
+
+// Prefixed so styling classes never collide with a component's own classes.
+// Must match stylingPrefix in index.ts.
+$styling-prefix: 'styling-';
+
+// ── Generator ────────────────────────────────────────────────────────────────
+
+@mixin classes($keys) {
+  @each $key in $keys {
+    &.#{$styling-prefix}#{$key} {
+      @content($key);
+    }
+  }
+}
+
+// ── Option mixins ────────────────────────────────────────────────────────────
+
+@mixin variants {
+  @include classes($variant_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin colors {
+  @include classes($color_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin sizes {
+  @include classes($size_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin roundeds {
+  @include classes($rounded_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin fonts {
+  @include classes($font_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin weights {
+  @include classes($weight_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin slants {
+  @include classes($slant_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin shadows {
+  @include classes($shadow_keys) using ($key) {
+    @content($key);
+  }
+}
+
+@mixin borders {
+  @include classes($border_keys) using ($key) {
+    @content($key);
+  }
+}
+
+// ╔═══════════════════════════════════════════════════════════════════════════╗
+// ║  BASICS                                                                   ║
+// ║  The usual property for each option. Include inside the root class.       ║
+// ╚═══════════════════════════════════════════════════════════════════════════╝
+
+// ── Typography ───────────────────────────────────────────────────────────────
+
+@mixin basic-texts {
+  @include fonts using ($key) {
+    font-family: map.get($font-map, $key);
+  }
+
+  @include weights using ($key) {
+    font-weight: map.get($weight-map, $key);
+  }
+
+  @include slants using ($key) {
+    font-style: map.get($slant-map, $key);
+  }
+}
+
+// Font size only; padding is up to the component.
+@mixin basic-sizes {
+  @include sizes using ($key) {
+    font-size: map.get($size-map, $key);
+  }
+}
+
+// ── Color ────────────────────────────────────────────────────────────────────
+
+// Sets --color and --on-color; basic-variants decides where they go.
+@mixin basic-colors {
+  @include colors using ($key) {
+    --color: #{map.get($color-map, $key)};
+    --on-color: #{map.get($on-color-map, $key)};
+  }
+}
+
+// Expects a border width and style on the component, e.g. `border: 2px solid`.
+@mixin basic-variants {
+  @include variants using ($key) {
+    background: map.get($variants-background-map, $key);
+    border-color: map.get($variants-border-map, $key);
+    color: map.get($variants-text-map, $key);
+  }
+}
+
+// ── Shape ────────────────────────────────────────────────────────────────────
+
+@mixin basic-rounded {
+  @include roundeds using ($key) {
+    border-radius: map.get($rounded-map, $key);
+  }
+}
+
+// Width only; style and color come from the component and basic-variants.
+@mixin basic-borders {
+  @include borders using ($key) {
+    border-width: map.get($border-map, $key);
+  }
+}
+
+// ── Elevation ────────────────────────────────────────────────────────────────
+
+@mixin basic-shadows {
+  @include shadows using ($key) {
+    box-shadow: map.get($shadow-map, $key);
+  }
+}
+
+// ── All ──────────────────────────────────────────────────────────────────────
+
+// Every basic at once. Include inside the component's root class.
+@mixin basics {
+  @include basic-colors;
+  @include basic-variants;
+  @include basic-rounded;
+  @include basic-sizes;
+  @include basic-shadows;
+  @include basic-borders;
+  @include basic-texts;
+}
+
+// ╔═══════════════════════════════════════════════════════════════════════════╗
+// ║  INTERACTION                                                              ║
+// ║  Focus and hover states.                                                  ║
+// ╚═══════════════════════════════════════════════════════════════════════════╝
+
+// ── Focus ────────────────────────────────────────────────────────────────────
+
+// Keyboard focus outline. Defaults to currentColor so it shows on any background.
+@mixin focus-ring($color: currentColor, $offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: $offset;
+  }
+}
+
+// ── Hover ────────────────────────────────────────────────────────────────────
+
+// Tinted background on hover for buttons without their own background.
+// Uses currentColor, so it darkens on light text and lightens on dark text.
+@mixin hover-overlay {
+  transition: background-color var(--duration-fast) var(--ease);
+
+  &:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}

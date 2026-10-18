@@ -1,0 +1,35 @@
+@use "constants" as *;
+@use "sass:map";
+
+.commandElement {
+  position: relative;
+  width: 100%;
+  padding: 4px 8px;
+
+  list-style: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+
+  &:hover {
+    background: #00000055;
+    cursor: pointer;
+  }
+
+  $command-element-rounded-map: (
+    rounded: 5px,
+    sharp: 0px,
+  );
+
+@include roundeds using ($key) {
+  border-radius: map.get($command-element-rounded-map, $key);
+}
+}
+
+.sublist {
+  position: absolute;
+  left: calc(100% + 20px);
+  bottom: 0%;
+}

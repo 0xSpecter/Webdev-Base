@@ -1,8 +1,11 @@
 import type { ComponentProps, JSXElementConstructor } from "react";
-import { colors, fonts, roundeds, sizes, slants, shadows, variants, weights, type Styling, type Variant, type Color, type Rounded, type Size, type Font, type Weight, type Slant, type Shadow } from "~/style";
+import { colors, fonts, roundeds, sizes, slants, shadows, borders, variants, weights, type Styling, type StylingOption, type Variant, type Color, type Rounded, type Size, type Font, type Weight, type Slant, type Shadow, type Border } from "~/style";
 
 // Magic
 export type StylingArgs<C extends JSXElementConstructor<any>> = ComponentProps<C> & Styling;
+
+// Flattens a component's styling prop into top-level args so controls can edit them; render rebuilds styling.
+export type StoryArgs<C extends JSXElementConstructor<any>, S> = Omit<ComponentProps<C>, "styling"> & S;
 
 // Radio buttons
 export const stylingArgTypes = {
@@ -14,13 +17,14 @@ export const stylingArgTypes = {
 	weight: { control: "inline-radio", options: weights },
 	slant: { control: "inline-radio", options: slants },
 	shadow: { control: "inline-radio", options: shadows },
+	border: { control: "inline-radio", options: borders },
 	styling: { table: { disable: true } },
 } as const;
 
 // Filter controls by only the used properties.
 // K gets set to a partial string enum of styling when values are passed 
 // its then used to filter controls and redeclair type for hinting.
-export function getStylingArgTypes<K extends keyof Styling>(...properties: K[]) {
+export function getStylingArgTypes<K extends StylingOption>(...properties: K[]) {
 	const picked = Object.fromEntries(
 		properties.map(key => [key, stylingArgTypes[key]])
 	) as Pick<typeof stylingArgTypes, K>;
@@ -38,6 +42,7 @@ export function collectStyle(
 	weight?: Weight,
 	slant?: Slant,
 	shadow?: Shadow,
+	border?: Border,
 ): Styling {
-	return { variant, color, size, rounded, font, weight, slant, shadow }
+	return { variant, color, size, rounded, font, weight, slant, shadow, border }
 }

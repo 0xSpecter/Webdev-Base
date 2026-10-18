@@ -7,9 +7,6 @@
 
 .font {
   padding: 1rem 1.25rem;
-  border: 1px solid var(--surface-border);
-  border-radius: 0.75rem;
-  background: var(--surface);
 }
 
 .header {
@@ -39,8 +36,9 @@
 }
 
 .glyphs {
+  padding-left: .5rem;
   margin: 0.5rem 0 0;
-  font-size: 1rem;
+  font-size: .9rem;
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }

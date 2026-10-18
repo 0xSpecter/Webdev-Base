@@ -8,15 +8,14 @@ import {
 } from "react-router";
 import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 
 import type { Route } from "./+types/root";
 import "./app.scss";
 import "./i18n/i18n";
 import { fontsHref } from "./fonts";
+import { queryClient } from "./domain/queryClient";
 import styles from "./root.module.scss";
-
-const queryClient = new QueryClient();
 
 export const links: Route.LinksFunction = () => [
 	{ rel: "preconnect", href: "https://fonts.googleapis.com" },

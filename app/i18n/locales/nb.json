@@ -154,7 +154,8 @@
 		"invalidCredentials": "Feil e-post eller passord.",
 		"emailInUse": "Denne e-postadressen er allerede i bruk.",
 		"weakPassword": "Velg et sterkere passord.",
-		"sessionExpired": "Økten din har utløpt. Logg inn på nytt."
+		"sessionExpired": "Økten din har utløpt. Logg inn på nytt.",
+		"emailNotConfirmed": "Bekreft e-postadressen din før du logger inn."
 	},
 	"confirm": {
 		"title": "Er du sikker?",
@@ -222,6 +223,9 @@
 		"hero": "Hero del her",
 		"content": "Innhold her"
 	},
+	"notFound": {
+		"title": "Fant ikke siden"
+	},
 	"error": {
 		"oops": "Oi!",
 		"error": "Feil",
@@ -238,6 +242,8 @@
 		"tooManyRequests": "For mange forsøk. Vent litt og prøv igjen.",
 		"loadFailed": "Kunne ikke laste innholdet.",
 		"saveFailed": "Kunne ikke lagre endringene.",
-		"deleteFailed": "Kunne ikke slette."
+		"deleteFailed": "Kunne ikke slette.",
+		"missing": "Dette finnes ikke lenger.",
+		"exists": "Dette finnes allerede."
 	}
 }
