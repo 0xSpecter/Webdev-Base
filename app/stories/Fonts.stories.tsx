@@ -4,8 +4,9 @@ import Card from "~/components/Card/Card";
 
 // Remember to sync with installed fonts
 const fonts = [
-	{ name: "Roboto Mono", variable: "--font" },
-	{ name: "Courier Prime", variable: "--font-paragraph" },
+	{ name: "Roboto", variable: "--font" },
+	{ name: "Aleo", variable: "--font-paragraph" },
+	{ name: "Courier Prime", variable: "--font-paragraph-mono" },
 	{ name: "Bebas Neue", variable: "--font-header" },
 	{ name: "JetBrains Mono", variable: "--font-code" },
 	{ name: "Datatype", variable: "--font-data" },
